@@ -35,3 +35,12 @@ uv run ruff check .
 uv run ruff format --check .
 uv run ty check
 ```
+
+## Homework 3 — DVC
+
+A reproducible machine learning pipeline for predicting deep
+eutectic solvent density using the DESignSolvents dataset
+and a PyTorch multilayer perceptron.
+
+See [Homework 3 report](docs/hw03.md) for the pipeline,
+data provenance, evaluation results and reproduction instructions.

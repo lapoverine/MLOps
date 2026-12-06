@@ -1,0 +1,132 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python -m mlops.density_data prepare
+    deps:
+    - path: data/raw/density.csv
+      hash: md5
+      md5: 0a0c0f057138c682448455595052d7aa
+      size: 906479
+    - path: src/mlops/density_data.py
+      hash: md5
+      md5: 6b3fbaf34afd4fee1ea862d1a4e3b0e8
+      size: 3790
+    - path: uv.lock
+      hash: md5
+      md5: 486c8865edb40d3c92b5e3b569851cba
+      size: 196631
+    outs:
+    - path: data/processed/prepared.csv
+      hash: md5
+      md5: d56ce99779ab3ed187231b0a6ba332c2
+      size: 429634
+  split:
+    cmd: python -m mlops.density_data split
+    deps:
+    - path: data/processed/prepared.csv
+      hash: md5
+      md5: d56ce99779ab3ed187231b0a6ba332c2
+      size: 429634
+    - path: src/mlops/density_data.py
+      hash: md5
+      md5: 6b3fbaf34afd4fee1ea862d1a4e3b0e8
+      size: 3790
+    params:
+      params.yaml:
+        split:
+          seed: 42
+          holdout_fraction: 0.2
+          test_fraction_of_holdout: 0.5
+    outs:
+    - path: data/processed/splits
+      hash: md5
+      md5: dcf138eb16019012f8b5a39b2d899091.dir
+      size: 430184
+      nfiles: 4
+  train:
+    cmd: python -m mlops.density_train
+    deps:
+    - path: data/processed/splits/train.csv
+      hash: md5
+      md5: b4aba0ae6a276c835744b91987cbb61f
+      size: 339209
+    - path: data/processed/splits/val.csv
+      hash: md5
+      md5: dfa98a51418d1b0a008a84129f05a299
+      size: 32761
+    - path: src/mlops/density_data.py
+      hash: md5
+      md5: 6b3fbaf34afd4fee1ea862d1a4e3b0e8
+      size: 3790
+    - path: src/mlops/density_model.py
+      hash: md5
+      md5: 90585bf806772525ea03d3e0f70e7479
+      size: 1227
+    - path: src/mlops/density_train.py
+      hash: md5
+      md5: d3ff414666d95ffc74e705c0465b5c35
+      size: 3141
+    - path: uv.lock
+      hash: md5
+      md5: 486c8865edb40d3c92b5e3b569851cba
+      size: 196631
+    params:
+      params.yaml:
+        train:
+          seed: 42
+          hidden_sizes:
+          - 64
+          - 32
+          learning_rate: 0.001
+          batch_size: 64
+          epochs: 100
+          num_threads: 2
+    outs:
+    - path: models/density.pt
+      hash: md5
+      md5: 422eda7dfa3fa3bd16cf2af54865d89b
+      size: 15629
+    - path: reports/training.json
+      hash: md5
+      md5: 71f3c5db506c4b7b7f72812d1a1e037c
+      size: 10653
+  evaluate:
+    cmd: python -m mlops.density_evaluate
+    deps:
+    - path: data/processed/splits/test.csv
+      hash: md5
+      md5: e67257e5bcab32ae7dc1eea8aeb488c4
+      size: 58042
+    - path: data/processed/splits/val.csv
+      hash: md5
+      md5: dfa98a51418d1b0a008a84129f05a299
+      size: 32761
+    - path: models/density.pt
+      hash: md5
+      md5: 422eda7dfa3fa3bd16cf2af54865d89b
+      size: 15629
+    - path: src/mlops/density_data.py
+      hash: md5
+      md5: 6b3fbaf34afd4fee1ea862d1a4e3b0e8
+      size: 3790
+    - path: src/mlops/density_evaluate.py
+      hash: md5
+      md5: 8d98f574f0f65df3cb1d3390aa8f7900
+      size: 1470
+    - path: src/mlops/density_model.py
+      hash: md5
+      md5: 90585bf806772525ea03d3e0f70e7479
+      size: 1227
+    - path: src/mlops/density_train.py
+      hash: md5
+      md5: d3ff414666d95ffc74e705c0465b5c35
+      size: 3141
+    - path: uv.lock
+      hash: md5
+      md5: 486c8865edb40d3c92b5e3b569851cba
+      size: 196631
+    outs:
+    - path: reports/metrics.json
+      hash: md5
+      md5: 7ab2976f4cb0137913fb7452ffc2bd05
+      size: 235
