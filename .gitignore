@@ -8,3 +8,8 @@ __pycache__/
 .coverage
 htmlcov/
 .pytest_cache/
+
+# MLflow storage
+mlflow.db*
+mlruns/
+mlartifacts/
