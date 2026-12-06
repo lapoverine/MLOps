@@ -44,3 +44,14 @@ and a PyTorch multilayer perceptron.
 
 See [Homework 3 report](docs/hw03.md) for the pipeline,
 data provenance, evaluation results and reproduction instructions.
+
+## Homework 4 — Testing
+
+Automated unit, integration and end-to-end testing using
+pytest and pytest-cov.
+
+- 24 passing tests.
+- 96.94% code coverage.
+- Minimum coverage threshold: 85%.
+
+See [Homework 4 report](docs/hw04.md).
