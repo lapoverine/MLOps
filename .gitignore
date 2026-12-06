@@ -13,3 +13,7 @@ htmlcov/
 mlflow.db*
 mlruns/
 mlartifacts/
+
+# Profiling debug outputs
+profiling/debug/
+dvc_plots/
