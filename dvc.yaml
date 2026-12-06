@@ -1,0 +1,46 @@
+stages:
+  prepare:
+    cmd: python -m mlops.density_data prepare
+    deps:
+      - data/raw/density.csv
+      - src/mlops/density_data.py
+      - uv.lock
+    outs:
+      - data/processed/prepared.csv
+  split:
+    cmd: python -m mlops.density_data split
+    deps:
+      - data/processed/prepared.csv
+      - src/mlops/density_data.py
+    params:
+      - split
+    outs:
+      - data/processed/splits
+  train:
+    cmd: python -m mlops.density_train
+    deps:
+      - data/processed/splits/train.csv
+      - data/processed/splits/val.csv
+      - src/mlops/density_data.py
+      - src/mlops/density_model.py
+      - src/mlops/density_train.py
+      - uv.lock
+    params:
+      - train
+    outs:
+      - models/density.pt
+      - reports/training.json
+  evaluate:
+    cmd: python -m mlops.density_evaluate
+    deps:
+      - models/density.pt
+      - data/processed/splits/val.csv
+      - data/processed/splits/test.csv
+      - src/mlops/density_data.py
+      - src/mlops/density_model.py
+      - src/mlops/density_train.py
+      - src/mlops/density_evaluate.py
+      - uv.lock
+    metrics:
+      - reports/metrics.json:
+          cache: false
