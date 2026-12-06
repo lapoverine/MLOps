@@ -4,3 +4,7 @@ __pycache__/
 .ruff_cache/
 .ty_cache/
 .pytest_cache/
+# Test coverage
+.coverage
+htmlcov/
+.pytest_cache/
