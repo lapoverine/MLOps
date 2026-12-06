@@ -55,3 +55,14 @@ pytest and pytest-cov.
 - Minimum coverage threshold: 85%.
 
 See [Homework 4 report](docs/hw04.md).
+
+## Homework 5 — MLflow Tracking
+
+Experiment tracking with MLflow and a local SQLite backend.
+
+- Four training configurations evaluated.
+- Hyperparameters, learning curves and model artifacts logged.
+- Best validation RMSE: 0.066978 g/cm³.
+- 29 passing tests and 97.55% code coverage.
+
+See [Homework 5 report](docs/hw05.md).
