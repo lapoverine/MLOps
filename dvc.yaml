@@ -44,3 +44,23 @@ stages:
     metrics:
       - reports/metrics.json:
           cache: false
+  profile:
+    cmd: python -m mlops.density_profile
+    deps:
+      - data/processed/splits/train.csv
+      - reports/training.json
+      - src/mlops/density_data.py
+      - src/mlops/density_model.py
+      - src/mlops/density_train.py
+      - src/mlops/density_profile.py
+      - uv.lock
+    params:
+      - train
+    outs:
+      - profiling/hw06
+    metrics:
+      - reports/profile_metrics.json
+    plots:
+      - reports/learning_curves.csv:
+          x: epoch
+          y: val_rmse
