@@ -66,3 +66,16 @@ Experiment tracking with MLflow and a local SQLite backend.
 - 29 passing tests and 97.55% code coverage.
 
 See [Homework 5 report](docs/hw05.md).
+
+## Homework 6 — DVC Experiments and Profiling
+
+- Six queued hyperparameter experiments completed successfully.
+- CPU and memory profiling with PyTorch Profiler and psutil.
+- Gradient diagnostics and anomaly detection.
+- Training curve comparison with DVC Plots.
+- Execution trace visualization with Perfetto.
+- Best validation RMSE: 0.064016 g/cm³.
+- 9.80% lower validation RMSE compared to the baseline.
+- 31 passing tests and 95.94% code coverage.
+
+See [Homework 6 report](docs/hw06.md).
