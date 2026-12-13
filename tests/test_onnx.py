@@ -44,6 +44,8 @@ def test_onnx_dynamic_batch(tmp_path: Path) -> None:
         result["onnx_val_rmse"], abs=1e-6
     )
     graph = onnx.load(str(output))
+    assert b"pkg.torch.onnx.stack_trace" not in output.read_bytes()
+    assert str(Path.cwd()).encode() not in output.read_bytes()
     metadata = {item.key: item.value for item in graph.metadata_props}
     assert json.loads(metadata["feature_names"]) == list(FEATURES)
     assert graph.graph.input[0].type.tensor_type.shape.dim[0].dim_param

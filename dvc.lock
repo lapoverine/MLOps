@@ -13,8 +13,8 @@ stages:
       size: 3790
     - path: uv.lock
       hash: md5
-      md5: 5bb833c66527756cf403df94db1eeea9
-      size: 275003
+      md5: e791eea53fcd9bd8b495022436ef094d
+      size: 275158
     outs:
     - path: data/processed/prepared.csv
       hash: md5
@@ -68,8 +68,8 @@ stages:
       size: 3141
     - path: uv.lock
       hash: md5
-      md5: 5bb833c66527756cf403df94db1eeea9
-      size: 275003
+      md5: e791eea53fcd9bd8b495022436ef094d
+      size: 275158
     params:
       params.yaml:
         train:
@@ -123,8 +123,8 @@ stages:
       size: 3141
     - path: uv.lock
       hash: md5
-      md5: 5bb833c66527756cf403df94db1eeea9
-      size: 275003
+      md5: e791eea53fcd9bd8b495022436ef094d
+      size: 275158
     outs:
     - path: reports/metrics.json
       hash: md5
@@ -159,8 +159,8 @@ stages:
       size: 3141
     - path: uv.lock
       hash: md5
-      md5: 5bb833c66527756cf403df94db1eeea9
-      size: 275003
+      md5: e791eea53fcd9bd8b495022436ef094d
+      size: 275158
     params:
       params.yaml:
         train:
@@ -175,8 +175,8 @@ stages:
     outs:
     - path: profiling/hw06
       hash: md5
-      md5: 628396b0c3d7e09fb7e6a00929c35bf7.dir
-      size: 8191347
+      md5: b8251b16a31cf63979da56fed440b301.dir
+      size: 8131970
       nfiles: 4
     - path: reports/learning_curves.csv
       hash: md5
@@ -184,7 +184,7 @@ stages:
       size: 8391
     - path: reports/profile_metrics.json
       hash: md5
-      md5: 61b9039560947b2329323ca5473ab090
+      md5: bf322fa1d78281e3c37d02b5148fc437
       size: 306
   export_onnx:
     cmd: python -m mlops.density_onnx --checkpoint models/champion.pt
@@ -207,22 +207,22 @@ stages:
       size: 1227
     - path: src/mlops/density_onnx.py
       hash: md5
-      md5: fc7b84227173bd17677469391b054f2f
-      size: 6068
+      md5: 76b11fb97da9f6216642488390d8db62
+      size: 6357
     - path: src/mlops/density_train.py
       hash: md5
       md5: d3ff414666d95ffc74e705c0465b5c35
       size: 3141
     - path: uv.lock
       hash: md5
-      md5: 5bb833c66527756cf403df94db1eeea9
-      size: 275003
+      md5: e791eea53fcd9bd8b495022436ef094d
+      size: 275158
     outs:
     - path: models/density.onnx
       hash: md5
-      md5: 1939f7425f4d3a54ee69c2f9a2e5c2d8
-      size: 14143
+      md5: 8bace90ceb830fd5eb022abe32f7d7b8
+      size: 11578
     - path: reports/onnx_metrics.json
       hash: md5
-      md5: 575dc4bae0d512c5a3625571efc4498f
+      md5: 112c0aa283cb6d8faf9596855d8b5711
       size: 962
