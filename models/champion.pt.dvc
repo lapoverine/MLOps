@@ -1,0 +1,5 @@
+outs:
+- md5: b67db4efa419a92c181481f8ea66729c
+  size: 7565
+  hash: md5
+  path: champion.pt

@@ -186,3 +186,43 @@ stages:
       hash: md5
       md5: 61b9039560947b2329323ca5473ab090
       size: 306
+  export_onnx:
+    cmd: python -m mlops.density_onnx --checkpoint models/champion.pt
+    deps:
+    - path: data/processed/splits/val.csv
+      hash: md5
+      md5: dfa98a51418d1b0a008a84129f05a299
+      size: 32761
+    - path: models/champion.pt
+      hash: md5
+      md5: b67db4efa419a92c181481f8ea66729c
+      size: 7565
+    - path: src/mlops/density_data.py
+      hash: md5
+      md5: 6b3fbaf34afd4fee1ea862d1a4e3b0e8
+      size: 3790
+    - path: src/mlops/density_model.py
+      hash: md5
+      md5: 90585bf806772525ea03d3e0f70e7479
+      size: 1227
+    - path: src/mlops/density_onnx.py
+      hash: md5
+      md5: 0eb50c71e1a4545c962808ecb6c731ff
+      size: 6221
+    - path: src/mlops/density_train.py
+      hash: md5
+      md5: d3ff414666d95ffc74e705c0465b5c35
+      size: 3141
+    - path: uv.lock
+      hash: md5
+      md5: 5bb833c66527756cf403df94db1eeea9
+      size: 275003
+    outs:
+    - path: models/density.onnx
+      hash: md5
+      md5: 1939f7425f4d3a54ee69c2f9a2e5c2d8
+      size: 14143
+    - path: reports/onnx_metrics.json
+      hash: md5
+      md5: 575dc4bae0d512c5a3625571efc4498f
+      size: 962

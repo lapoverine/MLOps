@@ -79,3 +79,17 @@ See [Homework 5 report](docs/hw05.md).
 - 31 passing tests and 95.94% code coverage.
 
 See [Homework 6 report](docs/hw06.md).
+
+## Homework 7 — Model Registry and ONNX
+
+- ONNX export with dynamic batch size.
+- Numerical equivalence verified on five batch sizes.
+- Two model versions registered in MLflow.
+- Automatic champion selection by validation RMSE.
+- Best validation RMSE: 0.064016 g/cm³.
+- ONNX model size reduced by 36.33%.
+- Reproducible ONNX export with DVC.
+- Inference verified without PyTorch.
+- 34 passing tests and 87.95% code coverage.
+
+See [Homework 7 report](docs/hw07.md).
