@@ -53,11 +53,17 @@ def export_model(
         input_names=["features"],
         output_names=["density"],
         dynamo=True,
+        verbose=False,
         dynamic_shapes=({0: torch.export.Dim("batch", min=1)},),
         external_data=False,
         opset_version=18,
     )
     graph = onnx.load(str(output))
+    # Exporter stack traces contain absolute source paths from the build host.
+    for node in graph.graph.node:
+        for item in list(node.metadata_props):
+            if item.key == "pkg.torch.onnx.stack_trace":
+                node.metadata_props.remove(item)
     metadata = {item.key: item.value for item in graph.metadata_props}
     metadata.update(
         {

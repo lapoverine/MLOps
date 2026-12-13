@@ -1331,6 +1331,7 @@ version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "dvc" },
+    { name = "fastapi" },
     { name = "mlflow" },
     { name = "numpy" },
     { name = "onnx" },
@@ -1338,6 +1339,7 @@ dependencies = [
     { name = "onnxscript" },
     { name = "pandas" },
     { name = "psutil" },
+    { name = "pydantic" },
     { name = "pyyaml" },
     { name = "scikit-learn" },
     { name = "torch", version = "2.15.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform == 'darwin'" },
@@ -1355,6 +1357,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "dvc", specifier = ">=3.67.1" },
+    { name = "fastapi", specifier = "==0.165.2" },
     { name = "mlflow", specifier = ">=3.18.0" },
     { name = "numpy", specifier = ">=2.5.5" },
     { name = "onnx", specifier = ">=1.23.2" },
@@ -1362,6 +1365,7 @@ requires-dist = [
     { name = "onnxscript", specifier = ">=0.7.2" },
     { name = "pandas", specifier = ">=3.1.2" },
     { name = "psutil", specifier = ">=7.2.2" },
+    { name = "pydantic", specifier = "==2.14.4" },
     { name = "pyyaml", specifier = ">=6.0.4" },
     { name = "scikit-learn", specifier = ">=1.9.1" },
     { name = "torch", specifier = ">=2.15.0", index = "https://download.pytorch.org/whl/cpu" },
