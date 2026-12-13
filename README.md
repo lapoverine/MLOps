@@ -105,3 +105,15 @@ See [Homework 7 report](docs/hw07.md).
 - Close agreement with native Windows execution.
 
 See [Homework 8 report](docs/hw08.md).
+
+## Homework 9 — Docker Compose
+
+- Multi-service orchestration of training and MLflow.
+- Health-based service startup.
+- Experiment tracking over the internal Docker network.
+- Persistent SQLite backend and artifact storage.
+- Successful experiment recovery after container recreation.
+- Exact agreement with Homework 8 training metrics.
+- Validation RMSE: 0.071097 g/cm³.
+
+See [Homework 9 report](docs/hw09.md).
