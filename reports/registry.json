@@ -1,0 +1,24 @@
+{
+  "model_name": "des-density-onnx",
+  "champion": "2",
+  "versions": [
+    {
+      "candidate": "baseline",
+      "version": "1",
+      "source_run_id": "b100943fc03647e7860b9941558cf498",
+      "onnx_sha256": "d6c74eeef37e89e013cc30fa89194a13421856abb6cb5bf3d6014483cf8d6088",
+      "validation_rmse": 0.07097247169361873,
+      "registry_max_abs_error": 0.0,
+      "reused": false
+    },
+    {
+      "candidate": "compact",
+      "version": "2",
+      "source_run_id": "b01ea17e079a4c59821403f7b7130df3",
+      "onnx_sha256": "38f2b82db8a4707760e049029b8a72bf3b7a2668d93da32ea2fe558a58bd4c0b",
+      "validation_rmse": 0.06401589115450988,
+      "registry_max_abs_error": 0.0,
+      "reused": false
+    }
+  ]
+}

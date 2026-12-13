@@ -17,3 +17,4 @@ mlartifacts/
 # Profiling debug outputs
 profiling/debug/
 dvc_plots/
+models/hw07/
