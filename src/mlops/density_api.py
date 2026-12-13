@@ -6,11 +6,13 @@ import socket
 from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 from pathlib import Path
+from secrets import compare_digest
 from typing import Annotated
 
 import numpy as np
 import onnxruntime as ort
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException
+from fastapi.security import APIKeyHeader
 from pydantic import BaseModel, Field
 
 # Kept independent of density_data (pandas and scikit-learn are not needed here).
@@ -49,12 +51,27 @@ def create_app(model_path: Path | None = None) -> FastAPI:
     path = model_path or Path(os.getenv("MODEL_PATH", "models/density.onnx"))
     version = os.getenv("API_VERSION", "1.0.0")
     environment = os.getenv("APP_ENV", "local")
+    api_key = os.getenv("DENSITY_API_KEY", "")
+    require_key = os.getenv("REQUIRE_API_KEY", "false").lower() == "true"
+    intra_threads = int(os.getenv("ORT_INTRA_OP_THREADS", "1"))
+    inter_threads = int(os.getenv("ORT_INTER_OP_THREADS", "1"))
+    key_header = APIKeyHeader(name="X-API-Key", auto_error=False)
+
+    def authorize(key: Annotated[str | None, Depends(key_header)]) -> None:
+        if api_key and (
+            key is None or not compare_digest(key.encode(), api_key.encode())
+        ):
+            raise HTTPException(status_code=401, detail="Invalid or missing API key")
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
+        if require_key and not api_key:
+            raise RuntimeError("DENSITY_API_KEY is required")
+        if min(intra_threads, inter_threads) < 1:
+            raise RuntimeError("ONNX Runtime thread counts must be positive")
         options = ort.SessionOptions()
-        options.intra_op_num_threads = 1
-        options.inter_op_num_threads = 1
+        options.intra_op_num_threads = intra_threads
+        options.inter_op_num_threads = inter_threads
         session = ort.InferenceSession(
             str(path), sess_options=options, providers=["CPUExecutionProvider"]
         )
@@ -91,7 +108,9 @@ def create_app(model_path: Path | None = None) -> FastAPI:
     def features() -> dict[str, list[str]]:
         return {"features": list(FEATURES)}
 
-    @app.post("/predict", response_model=PredictionResponse)
+    @app.post(
+        "/predict", response_model=PredictionResponse, dependencies=[Depends(authorize)]
+    )
     def predict(payload: PredictionRequest) -> PredictionResponse:
         session: ort.InferenceSession = app.state.session
         batch = np.asarray(payload.features, dtype=np.float32)

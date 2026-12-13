@@ -1,0 +1,92 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: density-api
+  namespace: hw11
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app: density-api
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: density-api
+    spec:
+      containers:
+      - name: api
+        image: mlops-density-api:1.2.0
+        imagePullPolicy: Never
+        ports:
+        - name: http
+          containerPort: 8000
+        env:
+        - name: DENSITY_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: density-api-key
+              key: api-key
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 256Mi
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: http
+          periodSeconds: 5
+          timeoutSeconds: 2
+          failureThreshold: 3
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: http
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 2
+        startupProbe:
+          httpGet:
+            path: /health
+            port: http
+          periodSeconds: 2
+          failureThreshold: 30
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 10001
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        envFrom:
+        - configMapRef:
+            name: density-config
+        volumeMounts:
+        - name: model
+          mountPath: /model-store
+          readOnly: true
+      automountServiceAccountToken: false
+      volumes:
+      - name: model
+        persistentVolumeClaim:
+          claimName: density-model
+          readOnly: true
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: density-api
+  namespace: hw11
+spec:
+  selector:
+    app: density-api
+  type: ClusterIP
+  ports:
+  - name: http
+    port: 80
+    targetPort: http

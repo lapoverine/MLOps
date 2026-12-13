@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: quota-reject
+  namespace: hw11
+spec:
+  restartPolicy: Never
+  containers:
+  - name: test
+    image: mlops-density-api:1.2.0
+    imagePullPolicy: Never
+    command: [python, -c, "print('unexpected admission')"]
+    resources:
+      requests: {cpu: 100m, memory: 32Mi}
+      limits: {cpu: "3", memory: 128Mi}

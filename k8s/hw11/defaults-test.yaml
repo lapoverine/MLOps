@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: defaults-test
+  namespace: hw11
+spec:
+  restartPolicy: Never
+  containers:
+  - name: test
+    image: mlops-density-api:1.2.0
+    imagePullPolicy: Never
+    command: [python, -c, "print('LimitRange defaults applied')"]

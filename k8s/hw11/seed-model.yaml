@@ -1,0 +1,43 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: seed-model
+  namespace: hw11
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: seed
+        image: mlops-density-api:1.2.0
+        imagePullPolicy: Never
+        securityContext:
+          runAsUser: 0
+          runAsGroup: 0
+          allowPrivilegeEscalation: false
+        command: [python, -c]
+        args:
+        - |
+          import hashlib
+          from pathlib import Path
+          source = Path('/app/models/density.onnx')
+          target = Path('/model-store/density.onnx')
+          content = source.read_bytes()
+          if not target.exists():
+              temporary = target.with_suffix('.tmp')
+              temporary.write_bytes(content)
+              temporary.chmod(0o444)
+              temporary.replace(target)
+          assert target.read_bytes() == content, 'Stored model differs from source'
+          print('PVC model SHA256:', hashlib.sha256(target.read_bytes()).hexdigest())
+        resources:
+          requests: {cpu: 50m, memory: 32Mi}
+          limits: {cpu: 200m, memory: 128Mi}
+        volumeMounts:
+        - name: model
+          mountPath: /model-store
+      volumes:
+      - name: model
+        persistentVolumeClaim:
+          claimName: density-model

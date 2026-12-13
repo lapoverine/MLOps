@@ -34,7 +34,9 @@ def model_path(tmp_path: Path) -> Path:
     return path
 
 
-def request(app: FastAPI, path: str, payload: dict | None = None) -> tuple[int, dict]:
+def request(
+    app: FastAPI, path: str, payload: dict | None = None, api_key: str | None = None
+) -> tuple[int, dict]:
     """Use ASGI directly so the test needs no additional HTTP client dependency."""
     body = b"" if payload is None else json.dumps(payload).encode()
     scope: Scope = {
@@ -51,6 +53,8 @@ def request(app: FastAPI, path: str, payload: dict | None = None) -> tuple[int, 
         "client": ("127.0.0.1", 12345),
         "server": ("test", 80),
     }
+    if api_key is not None:
+        scope["headers"] = [*scope["headers"], (b"x-api-key", api_key.encode())]
     messages: list[Message] = []
     received = False
 
@@ -123,3 +127,38 @@ def test_predict(model_path: Path) -> None:
 def test_invalid_payload(model_path: Path, payload: dict) -> None:
     status, _ = request(create_app(model_path), "/predict", payload)
     assert status == 422
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize(
+    "key,expected", [(None, 401), ("wrong", 401), ("test-only-key", 200)]
+)
+def test_api_key(
+    model_path: Path, monkeypatch: pytest.MonkeyPatch, key: str | None, expected: int
+) -> None:
+    monkeypatch.setenv("DENSITY_API_KEY", "test-only-key")
+    monkeypatch.setenv("REQUIRE_API_KEY", "true")
+    app = create_app(model_path)
+    status, data = request(app, "/predict", {"features": [[1.0] * 13]}, api_key=key)
+    assert status == expected
+    if expected == 200:
+        assert data["density"] == [13.0]
+
+
+@pytest.mark.integration
+def test_public_health_with_auth(
+    model_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("DENSITY_API_KEY", "test-only-key")
+    monkeypatch.setenv("REQUIRE_API_KEY", "true")
+    assert request(create_app(model_path), "/health")[0] == 200
+
+
+@pytest.mark.integration
+def test_required_key_missing(
+    model_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.delenv("DENSITY_API_KEY", raising=False)
+    monkeypatch.setenv("REQUIRE_API_KEY", "true")
+    with pytest.raises(RuntimeError, match="DENSITY_API_KEY is required"):
+        request(create_app(model_path), "/health")
