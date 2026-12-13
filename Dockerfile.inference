@@ -1,0 +1,18 @@
+FROM python:3.12.11-slim-bookworm
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    MODEL_PATH=/app/models/density.onnx
+WORKDIR /app
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+COPY requirements-inference.txt ./
+RUN pip install --no-cache-dir -r requirements-inference.txt
+COPY src/mlops/density_api.py ./density_api.py
+COPY models/density.onnx ./models/density.onnx
+ARG API_VERSION=1.0.0
+ENV API_VERSION=$API_VERSION
+USER 10001:10001
+EXPOSE 8000
+CMD ["python", "-m", "uvicorn", "density_api:app", "--host", "0.0.0.0", "--port", "8000"]

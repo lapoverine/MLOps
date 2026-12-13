@@ -117,3 +117,17 @@ See [Homework 8 report](docs/hw08.md).
 - Validation RMSE: 0.071097 g/cm³.
 
 See [Homework 9 report](docs/hw09.md).
+
+## Homework 10 — Kubernetes
+
+- FastAPI inference service using ONNX Runtime.
+- Lightweight inference Docker image (417 MB).
+- Four-node Kubernetes cluster using kind.
+- Separate Stage and Production namespaces.
+- Three replicas per environment.
+- Startup, readiness and liveness probes.
+- Verified self-healing, scaling, rolling updates and rollback.
+- Exact prediction agreement with local ONNX Runtime.
+- 44 passing tests and 88.54% test coverage.
+
+See [Homework 10 report](docs/hw10.md).

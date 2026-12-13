@@ -1,0 +1,9 @@
+**
+!Dockerfile.inference
+!Dockerfile.inference.dockerignore
+!requirements-inference.txt
+!src/
+!src/mlops/
+!src/mlops/density_api.py
+!models/
+!models/density.onnx
