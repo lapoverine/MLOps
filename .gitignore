@@ -18,3 +18,4 @@ mlartifacts/
 profiling/debug/
 dvc_plots/
 models/hw07/
+/docker_runs/

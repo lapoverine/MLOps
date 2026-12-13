@@ -93,3 +93,15 @@ See [Homework 6 report](docs/hw06.md).
 - 34 passing tests and 87.95% code coverage.
 
 See [Homework 7 report](docs/hw07.md).
+
+## Homework 8 — Docker
+
+- Reproducible Docker image with Python 3.12 and uv.
+- CPU-based PyTorch training in a Linux container.
+- Read-only dataset mount and persistent output mounts.
+- Complete data preparation, training and evaluation pipeline.
+- Docker validation RMSE: 0.071097 g/cm³.
+- Docker test RMSE: 0.061006 g/cm³.
+- Close agreement with native Windows execution.
+
+See [Homework 8 report](docs/hw08.md).

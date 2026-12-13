@@ -207,8 +207,8 @@ stages:
       size: 1227
     - path: src/mlops/density_onnx.py
       hash: md5
-      md5: 0eb50c71e1a4545c962808ecb6c731ff
-      size: 6221
+      md5: fc7b84227173bd17677469391b054f2f
+      size: 6068
     - path: src/mlops/density_train.py
       hash: md5
       md5: d3ff414666d95ffc74e705c0465b5c35
