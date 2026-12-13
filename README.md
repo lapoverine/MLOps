@@ -131,3 +131,11 @@ See [Homework 9 report](docs/hw09.md).
 - 44 passing tests and 88.54% test coverage.
 
 See [Homework 10 report](docs/hw10.md).
+
+## Homework 11 — Kubernetes Configuration, Secrets & Storage
+
+- Deployed density API 1.2.0 with a ConfigMap and API key from a Secret.
+- Verified read-only model storage across Pod replacement and exact agreement with local ONNX Runtime on eight validation rows.
+- Tested ResourceQuota, LimitRange defaults, OOM termination and CPU throttling.
+
+See the [Homework 11 report](docs/hw11.md) and [validation results](reports/hw11_validation.json).

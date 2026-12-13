@@ -1,10 +1,13 @@
 """Compare HTTP predictions with local ONNX Runtime on validation samples."""
 
 import argparse
+import base64
 import csv
 import hashlib
 import json
+import subprocess
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 import numpy as np
@@ -13,10 +16,14 @@ import onnxruntime as ort
 from mlops.density_api import FEATURES
 
 
-def get_json(url: str, payload: dict | None = None) -> dict:
+def get_json(url: str, payload: dict | None = None, api_key: str | None = None) -> dict:
     body = None if payload is None else json.dumps(payload).encode("utf-8")
-    request = Request(url, data=body, headers={"Content-Type": "application/json"})
+    headers = {"Content-Type": "application/json"}
+    if api_key is not None:
+        headers["X-API-Key"] = api_key
+    request = Request(url, data=body, headers=headers)
     with urlopen(request, timeout=30) as response:
+        assert response.status == 200, response.status
         return json.load(response)
 
 
@@ -25,7 +32,25 @@ def main() -> None:
     parser.add_argument("--url", default="http://127.0.0.1:8000")
     parser.add_argument("--expected-version", default="1.0.0")
     parser.add_argument("--expected-environment")
+    parser.add_argument("--secret-namespace")
     args = parser.parse_args()
+    api_key = None
+    if args.secret_namespace:
+        secret = subprocess.check_output(
+            [
+                "kubectl",
+                "--context",
+                "kind-mlops-hw10",
+                "-n",
+                args.secret_namespace,
+                "get",
+                "secret",
+                "density-api-key",
+                "-o",
+                "json",
+            ]
+        )
+        api_key = base64.b64decode(json.loads(secret)["data"]["api-key"]).decode()
     base = args.url.rstrip("/")
     model = Path("models/density.onnx")
     health = get_json(f"{base}/health")
@@ -42,7 +67,19 @@ def main() -> None:
     session = ort.InferenceSession(str(model), providers=["CPUExecutionProvider"])
     local = session.run(["density"], {"features": batch})[0]
     assert isinstance(local, np.ndarray)
-    result = get_json(f"{base}/predict", {"features": batch.tolist()})
+    payload = {"features": batch.tolist()}
+    if api_key is not None:
+        for label, rejected in [("missing", None), ("wrong", api_key + "-wrong")]:
+            try:
+                get_json(f"{base}/predict", payload, rejected)
+            except HTTPError as exc:
+                with exc:
+                    exc.read()
+                    assert exc.code == 401, exc.code
+                print(f"Auth {label}: HTTP 401 PASS")
+            else:
+                raise AssertionError(f"Auth {label}: unexpectedly accepted")
+    result = get_json(f"{base}/predict", payload, api_key)
     remote = np.asarray(result["density"], dtype=np.float32)
     assert remote.shape == (8,)
     assert result["version"] == args.expected_version

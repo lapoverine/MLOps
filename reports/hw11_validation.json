@@ -1,0 +1,125 @@
+{
+  "context": "kind-mlops-hw10",
+  "ready_nodes": 4,
+  "namespace": "hw11",
+  "image": "mlops-density-api:1.2.0",
+  "local_sha256": "38f2b82db8a4707760e049029b8a72bf3b7a2668d93da32ea2fe558a58bd4c0b",
+  "storage": {
+    "class": "standard",
+    "provisioner": "rancher.io/local-path",
+    "claim": "density-model",
+    "capacity": "128Mi",
+    "access": "ReadWriteOnce",
+    "pv": "pvc-25acc563-6d14-4c0f-9de2-62e1449f4e30",
+    "seed_sha256": "38f2b82db8a4707760e049029b8a72bf3b7a2668d93da32ea2fe558a58bd4c0b"
+  },
+  "config": {
+    "configMap": "density-config",
+    "secretRef": "density-api-key",
+    "secret_present": true,
+    "APP_ENV": "hw11",
+    "MODEL_PATH": "/model-store/density.onnx",
+    "REQUIRE_API_KEY": "true",
+    "ORT_INTRA_OP_THREADS": 1,
+    "ORT_INTER_OP_THREADS": 1
+  },
+  "validation": {
+    "source": "data/processed/splits/val.csv",
+    "rtol": 0.00001,
+    "atol": 0.000001,
+    "runs": [
+      {
+        "phase": "before",
+        "pod": "density-api-75d45f9485-mcxxf",
+        "uid": "b9207c51-f1d0-41dd-b470-8e0c1de49f09",
+        "pvc_uid": "25acc563-6d14-4c0f-9de2-62e1449f4e30",
+        "pvc_phase": "Bound",
+        "mount": "ro,relatime",
+        "job_uid": "464183d5-51d0-4270-a1d1-85ad0ee7cebe",
+        "job_succeeded": 1,
+        "mounted_sha256": "38f2b82db8a4707760e049029b8a72bf3b7a2668d93da32ea2fe558a58bd4c0b",
+        "health_sha256": "38f2b82db8a4707760e049029b8a72bf3b7a2668d93da32ea2fe558a58bd4c0b",
+        "http": {
+          "health_public": 200,
+          "predict_missing": 401,
+          "predict_wrong": 401,
+          "predict_valid": 200
+        },
+        "rows": 8,
+        "max_abs_error": 0
+      },
+      {
+        "phase": "after",
+        "pod": "density-api-75d45f9485-2qlc9",
+        "uid": "95364258-e72a-47c1-8725-58192c365cb4",
+        "pvc_uid": "25acc563-6d14-4c0f-9de2-62e1449f4e30",
+        "pvc_phase": "Bound",
+        "mount": "ro,relatime",
+        "job_uid": "464183d5-51d0-4270-a1d1-85ad0ee7cebe",
+        "job_succeeded": 1,
+        "mounted_sha256": "38f2b82db8a4707760e049029b8a72bf3b7a2668d93da32ea2fe558a58bd4c0b",
+        "health_sha256": "38f2b82db8a4707760e049029b8a72bf3b7a2668d93da32ea2fe558a58bd4c0b",
+        "http": {
+          "health_public": 200,
+          "predict_missing": 401,
+          "predict_wrong": 401,
+          "predict_valid": 200
+        },
+        "rows": 8,
+        "max_abs_error": 0
+      }
+    ]
+  },
+  "quota_rejections": [
+    "Error from server (Forbidden): error when creating \"k8s/hw11/quota-reject.yaml\": pods \"quota-reject\" is forbidden: exceeded quota: hw11-quota, requested: limits.cpu=3, used: limits.cpu=1, limited: limits.cpu=2",
+    "Error from server (Forbidden): error when creating \"k8s/hw11/quota-reject.yaml\": pods \"quota-reject\" is forbidden: exceeded quota: hw11-quota, requested: limits.cpu=3, used: limits.cpu=500m, limited: limits.cpu=2"
+  ],
+  "defaults": {
+    "limits": {
+      "cpu": "100m",
+      "memory": "128Mi"
+    },
+    "requests": {
+      "cpu": "50m",
+      "memory": "32Mi"
+    }
+  },
+  "memory": {
+    "allocation_mi": 256,
+    "limit_mi": 64,
+    "reason": "OOMKilled",
+    "exit_code": 137
+  },
+  "cpu": {
+    "limit": "100m",
+    "cpu_max": "10000 100000",
+    "elapsed_s": 8.000476445000004,
+    "cpu_s": 0.8000735999999999,
+    "average_cores": 0.10000324424428694,
+    "nr_throttled_delta": 81
+  },
+  "final": {
+    "temporary_pods_remaining": 0,
+    "hw11_ready": "1/1",
+    "stage": {
+      "ready": "3/3",
+      "version": "1.0.0",
+      "rows": 8,
+      "max_abs_error": 0
+    },
+    "production": {
+      "ready": "3/3",
+      "version": "1.0.0",
+      "rows": 8,
+      "max_abs_error": 0
+    },
+    "ruff_format": "PASS",
+    "ruff_check": "PASS",
+    "ty": "PASS",
+    "pytest_passed": 49,
+    "warnings": 1,
+    "coverage_pct": 88.63,
+    "density_api_coverage_pct": 94,
+    "dvc": "Data and pipelines are up to date."
+  }
+}

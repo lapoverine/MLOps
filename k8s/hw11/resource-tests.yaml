@@ -1,0 +1,49 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: memory-limit-test
+  namespace: hw11
+spec:
+  restartPolicy: Never
+  containers:
+  - name: test
+    image: mlops-density-api:1.2.0
+    imagePullPolicy: Never
+    command: [python, -c, "x = bytearray(256 * 1024 * 1024); print(len(x))"]
+    resources:
+      requests: {cpu: 50m, memory: 32Mi}
+      limits: {cpu: 200m, memory: 64Mi}
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: cpu-limit-test
+  namespace: hw11
+spec:
+  restartPolicy: Never
+  containers:
+  - name: test
+    image: mlops-density-api:1.2.0
+    imagePullPolicy: Never
+    command: [python, -c]
+    args:
+    - |
+      import json
+      import time
+      from pathlib import Path
+      def stat():
+          return {k: int(v) for k, v in (line.split() for line in Path('/sys/fs/cgroup/cpu.stat').read_text().splitlines())}
+      before = stat()
+      start = time.monotonic()
+      cpu_start = time.process_time()
+      while time.monotonic() - start < 8:
+          sum(range(20000))
+      elapsed = time.monotonic() - start
+      cpu = time.process_time() - cpu_start
+      after = stat()
+      delta = after['nr_throttled'] - before['nr_throttled']
+      print(json.dumps({'cpu_max': Path('/sys/fs/cgroup/cpu.max').read_text().strip(), 'elapsed_s': elapsed, 'cpu_s': cpu, 'average_cores': cpu / elapsed, 'nr_throttled_delta': delta}))
+      assert delta > 0, 'No CPU throttling observed'
+    resources:
+      requests: {cpu: 50m, memory: 32Mi}
+      limits: {cpu: 100m, memory: 128Mi}
