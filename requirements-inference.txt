@@ -1,0 +1,6 @@
+# Direct runtime dependencies, matching the training environment's uv.lock.
+fastapi==0.165.2
+uvicorn==0.55.0
+numpy==2.5.5
+onnxruntime==1.32.0
+pydantic==2.14.4
