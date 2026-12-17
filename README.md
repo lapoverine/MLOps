@@ -99,6 +99,7 @@ Use [HW10](docs/hw10.md) and [HW11](docs/hw11.md) in a separate lab with unused 
 | 9 | [Compose](docs/hw09.md) |
 | 10 | [Kubernetes](docs/hw10.md) |
 | 11 | [Configuration, secrets and storage](docs/hw11.md) |
+| 12 | [MLflow on Kubernetes with a ConfigMap and persistent volume](docs/hw12.md) · [Validation](reports/hw12_validation.json) |
 
 ## Results and limitations
 
