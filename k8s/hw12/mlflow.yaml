@@ -1,0 +1,117 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: hw12
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mlflow
+  namespace: hw12
+data:
+  BACKEND_URI: sqlite:////mlflow/mlflow.db
+  ARTIFACTS_DESTINATION: /mlflow/artifacts
+  ALLOWED_HOSTS: "mlflow,mlflow:5000,localhost,localhost:*,127.0.0.1,127.0.0.1:*"
+  WORKERS: "1"
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mlflow-store
+  namespace: hw12
+spec:
+  storageClassName: standard
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mlflow
+  namespace: hw12
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: mlflow
+  template:
+    metadata:
+      labels:
+        app: mlflow
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: mlflow
+          image: mlops-density:hw09
+          imagePullPolicy: Never
+          envFrom:
+            - configMapRef:
+                name: mlflow
+          command: [mlflow, server]
+          args:
+            - --host
+            - 0.0.0.0
+            - --port
+            - "5000"
+            - --workers
+            - $(WORKERS)
+            - --backend-store-uri
+            - $(BACKEND_URI)
+            - --serve-artifacts
+            - --artifacts-destination
+            - $(ARTIFACTS_DESTINATION)
+            - --allowed-hosts
+            - $(ALLOWED_HOSTS)
+          ports:
+            - name: http
+              containerPort: 5000
+          volumeMounts:
+            - name: store
+              mountPath: /mlflow
+          resources:
+            requests:
+              cpu: 250m
+              memory: 1536Mi
+            limits:
+              cpu: "1"
+              memory: 3Gi
+          startupProbe:
+            httpGet: &health
+              path: /health
+              port: http
+              httpHeaders:
+                - name: Host
+                  value: localhost
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 36
+          readinessProbe:
+            httpGet: *health
+            periodSeconds: 5
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet: *health
+            periodSeconds: 15
+            timeoutSeconds: 3
+      volumes:
+        - name: store
+          persistentVolumeClaim:
+            claimName: mlflow-store
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mlflow
+  namespace: hw12
+spec:
+  type: ClusterIP
+  selector:
+    app: mlflow
+  ports:
+    - name: http
+      port: 5000
+      targetPort: http

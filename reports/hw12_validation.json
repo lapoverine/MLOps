@@ -1,0 +1,121 @@
+{
+  "context": "kind-mlops-hw10",
+  "validated_at": "2026-12-17T00:04:00.431801+00:00",
+  "artifact": "proof.txt",
+  "before": {
+    "pod": "mlflow-7dc764c46c-mgwsg",
+    "pod_uid": "b98e65e9-b0fe-4e54-b0f6-6ba868b84bbe",
+    "pvc_uid": "4c08a57e-6db6-41eb-8732-bd1d331eeb30",
+    "pv": "pvc-4c08a57e-6db6-41eb-8732-bd1d331eeb30",
+    "storage_class": "standard",
+    "phase": "Bound",
+    "verified_config": {
+      "ALLOWED_HOSTS": "mlflow,mlflow:5000,localhost,localhost:*,127.0.0.1,127.0.0.1:*",
+      "ARTIFACTS_DESTINATION": "/mlflow/artifacts",
+      "BACKEND_URI": "sqlite:////mlflow/mlflow.db",
+      "WORKERS": "1"
+    },
+    "deployments": {
+      "hw11/density-api": {
+        "uid": "e218eef8-d0f0-41cb-8045-a756b2c5f8c6",
+        "generation": 1,
+        "available": 1
+      },
+      "hw12/mlflow": {
+        "uid": "39e36ce7-2e9e-4e62-9c55-3484b88ccd8f",
+        "generation": 3,
+        "available": 1
+      },
+      "kube-system/coredns": {
+        "uid": "664fdafa-58d9-4b62-bc2f-f0e5b2b3c3d3",
+        "generation": 1,
+        "available": 2
+      },
+      "local-path-storage/local-path-provisioner": {
+        "uid": "aaae66f4-4065-450d-9e06-86f55a2dcbc0",
+        "generation": 1,
+        "available": 1
+      },
+      "production/density-api": {
+        "uid": "422e1d91-56d1-495c-b035-4d50915a52ba",
+        "generation": 1,
+        "available": 3
+      },
+      "stage/density-api": {
+        "uid": "638c224b-3b12-4cbf-9cde-3ac1dc76c62d",
+        "generation": 5,
+        "available": 3
+      }
+    },
+    "run": {
+      "experiment_id": "1",
+      "run_id": "7c55a6f2360f4a1589c6229710eb40c1",
+      "status": "FINISHED",
+      "params": {
+        "storage": "pvc"
+      },
+      "metrics": {
+        "score": 0.875
+      },
+      "sha256": "dcba767cfce05ec553df0d679e74e923617e59c3947f4cbb86df7c3f4b3f173a"
+    }
+  },
+  "after": {
+    "pod": "mlflow-7dc764c46c-pchl5",
+    "pod_uid": "b3214fdc-2209-4e02-9446-e1b584518483",
+    "pvc_uid": "4c08a57e-6db6-41eb-8732-bd1d331eeb30",
+    "pv": "pvc-4c08a57e-6db6-41eb-8732-bd1d331eeb30",
+    "storage_class": "standard",
+    "phase": "Bound",
+    "verified_config": {
+      "ALLOWED_HOSTS": "mlflow,mlflow:5000,localhost,localhost:*,127.0.0.1,127.0.0.1:*",
+      "ARTIFACTS_DESTINATION": "/mlflow/artifacts",
+      "BACKEND_URI": "sqlite:////mlflow/mlflow.db",
+      "WORKERS": "1"
+    },
+    "deployments": {
+      "hw11/density-api": {
+        "uid": "e218eef8-d0f0-41cb-8045-a756b2c5f8c6",
+        "generation": 1,
+        "available": 1
+      },
+      "hw12/mlflow": {
+        "uid": "39e36ce7-2e9e-4e62-9c55-3484b88ccd8f",
+        "generation": 3,
+        "available": 1
+      },
+      "kube-system/coredns": {
+        "uid": "664fdafa-58d9-4b62-bc2f-f0e5b2b3c3d3",
+        "generation": 1,
+        "available": 2
+      },
+      "local-path-storage/local-path-provisioner": {
+        "uid": "aaae66f4-4065-450d-9e06-86f55a2dcbc0",
+        "generation": 1,
+        "available": 1
+      },
+      "production/density-api": {
+        "uid": "422e1d91-56d1-495c-b035-4d50915a52ba",
+        "generation": 1,
+        "available": 3
+      },
+      "stage/density-api": {
+        "uid": "638c224b-3b12-4cbf-9cde-3ac1dc76c62d",
+        "generation": 5,
+        "available": 3
+      }
+    },
+    "run": {
+      "experiment_id": "1",
+      "run_id": "7c55a6f2360f4a1589c6229710eb40c1",
+      "status": "FINISHED",
+      "params": {
+        "storage": "pvc"
+      },
+      "metrics": {
+        "score": 0.875
+      },
+      "sha256": "dcba767cfce05ec553df0d679e74e923617e59c3947f4cbb86df7c3f4b3f173a"
+    }
+  }
+}
