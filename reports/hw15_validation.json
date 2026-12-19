@@ -1,0 +1,390 @@
+{
+  "date": "2026-12-19",
+  "time_zone": "UTC",
+  "dag_id": "des_training_pipeline",
+  "airflow": "3.1.7",
+  "executor": "LocalExecutor",
+  "ui": "http://127.0.0.1:18085",
+  "manual": true,
+  "model": "DensityMLP (compact-lr3)",
+  "waiting_snapshot": {
+    "run_id": "hw15_wait_01",
+    "file_exists": false,
+    "states": {
+      "evaluate_model": null,
+      "export_onnx": null,
+      "prepare_data": null,
+      "train_model": null,
+      "validate_artifacts": null,
+      "validate_dataset": null,
+      "wait_for_dataset": "up_for_reschedule"
+    },
+    "downstream_attempts": 0,
+    "reschedules": 4
+  },
+  "runs": [
+    {
+      "run_id": "hw15_wait_01",
+      "state": "success",
+      "start_date": "2026-12-19 07:27:50.049933",
+      "end_date": "2026-12-19 07:31:56.258072",
+      "seconds": 246.208,
+      "directory": "docker_runs/hw15/runs/22228200b93cd3b813d1ea0d7bbbe194",
+      "tasks": {
+        "evaluate_model": {
+          "state": "success",
+          "tries": 1
+        },
+        "export_onnx": {
+          "state": "success",
+          "tries": 1
+        },
+        "prepare_data": {
+          "state": "success",
+          "tries": 1
+        },
+        "train_model": {
+          "state": "success",
+          "tries": 1
+        },
+        "validate_artifacts": {
+          "state": "success",
+          "tries": 1
+        },
+        "validate_dataset": {
+          "state": "success",
+          "tries": 1
+        },
+        "wait_for_dataset": {
+          "state": "success",
+          "tries": 1
+        }
+      },
+      "input": {
+        "run_id": "hw15_wait_01",
+        "filename": "density.csv",
+        "sha256": "60220f88e75e7636f396d6724989df31e46f70f3af2f4f1534cbcdc5b8a187d6"
+      },
+      "training": {
+        "batch_size": 64,
+        "epochs": 100,
+        "hidden_sizes": [
+          32,
+          16
+        ],
+        "learning_rate": 0.003,
+        "num_threads": 2,
+        "seed": 42
+      },
+      "epochs_completed": 100,
+      "splits": {
+        "train": {
+          "rows": 3164,
+          "groups": 316
+        },
+        "val": {
+          "rows": 310,
+          "groups": 40
+        },
+        "test": {
+          "rows": 549,
+          "groups": 40
+        }
+      },
+      "metrics": {
+        "best_epoch": 30,
+        "val_rmse": 0.06469072272846765,
+        "val_mae": 0.05230337753891945,
+        "val_r2": 0.8422554135322571,
+        "test_rmse": 0.045915466051359446,
+        "test_mae": 0.033546071499586105,
+        "test_r2": 0.9238345623016357
+      },
+      "artifacts": {
+        "checkpoint": "models/density.pt",
+        "onnx": "models/density.onnx",
+        "history": "reports/training.json",
+        "evaluation": "reports/metrics.json",
+        "parity": "reports/onnx_metrics.json",
+        "summary": "reports/run.json"
+      },
+      "export": {
+        "hidden_sizes": [
+          32,
+          16
+        ],
+        "best_epoch": 30,
+        "validation_rows": 310,
+        "pytorch_val_rmse": 0.06469072347152793,
+        "onnx_val_rmse": 0.06469072375542352,
+        "max_abs_error": 2.384185791015625e-07,
+        "batch_checks": [
+          {
+            "batch_size": 1,
+            "max_abs_error": 0.0
+          },
+          {
+            "batch_size": 8,
+            "max_abs_error": 1.1920928955078125e-07
+          },
+          {
+            "batch_size": 32,
+            "max_abs_error": 2.384185791015625e-07
+          },
+          {
+            "batch_size": 64,
+            "max_abs_error": 2.384185791015625e-07
+          },
+          {
+            "batch_size": 310,
+            "max_abs_error": 2.384185791015625e-07
+          }
+        ],
+        "rtol": 1e-05,
+        "atol": 1e-06,
+        "checkpoint_sha256": "e7c43b31dc3037d34874b4d44c7fb89186b3a3252bb95cd86da16b1a835f0bcd",
+        "validation_md5": "244b7f3e13f0a008708e6ed756248644",
+        "onnx_sha256": "c31e24288165acc5122ca27ebd9a4b3a9364b7b75a54a5fa4d5fbb47cafee016",
+        "onnx_bytes": 11578
+      },
+      "mlflow_run_id": "6946a70c50de4d76849efe5a5f401c2e",
+      "container_directory": "/opt/des/runs/22228200b93cd3b813d1ea0d7bbbe194"
+    },
+    {
+      "run_id": "hw15_repeat_02",
+      "state": "success",
+      "start_date": "2026-12-19 07:32:08.430989",
+      "end_date": "2026-12-19 07:36:13.953948",
+      "seconds": 245.523,
+      "directory": "docker_runs/hw15/runs/3ebab8fa55b5bc0cf387df56298bf922",
+      "tasks": {
+        "evaluate_model": {
+          "state": "success",
+          "tries": 1
+        },
+        "export_onnx": {
+          "state": "success",
+          "tries": 1
+        },
+        "prepare_data": {
+          "state": "success",
+          "tries": 1
+        },
+        "train_model": {
+          "state": "success",
+          "tries": 1
+        },
+        "validate_artifacts": {
+          "state": "success",
+          "tries": 1
+        },
+        "validate_dataset": {
+          "state": "success",
+          "tries": 1
+        },
+        "wait_for_dataset": {
+          "state": "success",
+          "tries": 1
+        }
+      },
+      "input": {
+        "run_id": "hw15_repeat_02",
+        "filename": "density.csv",
+        "sha256": "60220f88e75e7636f396d6724989df31e46f70f3af2f4f1534cbcdc5b8a187d6"
+      },
+      "training": {
+        "batch_size": 64,
+        "epochs": 100,
+        "hidden_sizes": [
+          32,
+          16
+        ],
+        "learning_rate": 0.003,
+        "num_threads": 2,
+        "seed": 42
+      },
+      "epochs_completed": 100,
+      "splits": {
+        "train": {
+          "rows": 3164,
+          "groups": 316
+        },
+        "val": {
+          "rows": 310,
+          "groups": 40
+        },
+        "test": {
+          "rows": 549,
+          "groups": 40
+        }
+      },
+      "metrics": {
+        "best_epoch": 30,
+        "val_rmse": 0.06469072272846765,
+        "val_mae": 0.05230337753891945,
+        "val_r2": 0.8422554135322571,
+        "test_rmse": 0.045915466051359446,
+        "test_mae": 0.033546071499586105,
+        "test_r2": 0.9238345623016357
+      },
+      "artifacts": {
+        "checkpoint": "models/density.pt",
+        "onnx": "models/density.onnx",
+        "history": "reports/training.json",
+        "evaluation": "reports/metrics.json",
+        "parity": "reports/onnx_metrics.json",
+        "summary": "reports/run.json"
+      },
+      "export": {
+        "hidden_sizes": [
+          32,
+          16
+        ],
+        "best_epoch": 30,
+        "validation_rows": 310,
+        "pytorch_val_rmse": 0.06469072347152793,
+        "onnx_val_rmse": 0.06469072375542352,
+        "max_abs_error": 2.384185791015625e-07,
+        "batch_checks": [
+          {
+            "batch_size": 1,
+            "max_abs_error": 0.0
+          },
+          {
+            "batch_size": 8,
+            "max_abs_error": 1.1920928955078125e-07
+          },
+          {
+            "batch_size": 32,
+            "max_abs_error": 2.384185791015625e-07
+          },
+          {
+            "batch_size": 64,
+            "max_abs_error": 2.384185791015625e-07
+          },
+          {
+            "batch_size": 310,
+            "max_abs_error": 2.384185791015625e-07
+          }
+        ],
+        "rtol": 1e-05,
+        "atol": 1e-06,
+        "checkpoint_sha256": "e7c43b31dc3037d34874b4d44c7fb89186b3a3252bb95cd86da16b1a835f0bcd",
+        "validation_md5": "244b7f3e13f0a008708e6ed756248644",
+        "onnx_sha256": "c31e24288165acc5122ca27ebd9a4b3a9364b7b75a54a5fa4d5fbb47cafee016",
+        "onnx_bytes": 11578
+      },
+      "mlflow_run_id": "1d0bd73d39c2456dbca8f6591cc4452b",
+      "container_directory": "/opt/des/runs/3ebab8fa55b5bc0cf387df56298bf922"
+    },
+    {
+      "run_id": "hw15_reject_03",
+      "state": "failed",
+      "start_date": "2026-12-19 07:36:15.012753",
+      "end_date": "2026-12-19 07:36:36.177999",
+      "seconds": 21.165,
+      "directory": "docker_runs/hw15/runs/b08cff87e425d93e2f9b900008f4b90c",
+      "tasks": {
+        "evaluate_model": {
+          "state": "upstream_failed",
+          "tries": 0
+        },
+        "export_onnx": {
+          "state": "upstream_failed",
+          "tries": 0
+        },
+        "prepare_data": {
+          "state": "upstream_failed",
+          "tries": 0
+        },
+        "train_model": {
+          "state": "upstream_failed",
+          "tries": 0
+        },
+        "validate_artifacts": {
+          "state": "upstream_failed",
+          "tries": 0
+        },
+        "validate_dataset": {
+          "state": "failed",
+          "tries": 1
+        },
+        "wait_for_dataset": {
+          "state": "success",
+          "tries": 1
+        }
+      },
+      "input": {
+        "run_id": "hw15_reject_03",
+        "filename": "invalid.csv",
+        "sha256": "de7128e4f5ad88303b813b256ff9cb853877bdbb3797d99639e4ce739a1868a5"
+      },
+      "checkpoint_created": false,
+      "error": "ValueError: Density must be positive"
+    }
+  ],
+  "independence": {
+    "first_run_files_verified_unchanged": 14,
+    "metrics_equal": true,
+    "checkpoint_bytes_equal": true,
+    "onnx_bytes_equal": true
+  },
+  "persistence": {
+    "volume": "mlops-hw15_airflow_home",
+    "before_container": "f3970fd0d490a48c6f398dffc81c7a19683e5c62e6cf86260c72fe2b31d463ce",
+    "after_container": "54084cd92e9506849b52e16a557b46d31facf2af70c5999a1b432c53f83420df",
+    "history_and_task_states_equal": true
+  },
+  "observations": {
+    "xcom": [
+      {
+        "run_id": "hw15_repeat_02",
+        "count": 6,
+        "max_value_bytes": 48
+      },
+      {
+        "run_id": "hw15_wait_01",
+        "count": 6,
+        "max_value_bytes": 48
+      }
+    ],
+    "import_errors": 0,
+    "sensor": [
+      {
+        "run_id": "hw15_wait_01",
+        "reschedules": 4,
+        "first_poke": "2026-12-19 07:27:56.870716",
+        "last_reschedule": "2026-12-19 07:28:44.081443"
+      }
+    ],
+    "mlflow": [
+      {
+        "run_uuid": "6946a70c50de4d76849efe5a5f401c2e",
+        "name": "hw15_wait_01",
+        "status": "FINISHED"
+      },
+      {
+        "run_uuid": "1d0bd73d39c2456dbca8f6591cc4452b",
+        "name": "hw15_repeat_02",
+        "status": "FINISHED"
+      }
+    ]
+  },
+  "checks": {
+    "ruff_format": "passed",
+    "ruff_check": "passed",
+    "ty": "passed",
+    "pytest": {
+      "passed": 52,
+      "warnings": 1,
+      "coverage_percent": 88.7
+    },
+    "dvc_status": "Data and pipelines are up to date.",
+    "compose_config": [
+      "compose.yaml",
+      "compose.airflow.yaml"
+    ],
+    "dag_import": "passed",
+    "actionlint": "not applicable, workflow unchanged"
+  }
+}

@@ -1,0 +1,29 @@
+name: mlops-hw15
+services:
+  airflow:
+    build:
+      context: .
+      dockerfile: airflow/Dockerfile
+    command: standalone
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "false"
+      AIRFLOW__CORE__PARALLELISM: "2"
+      AIRFLOW__DAG_PROCESSOR__PARSING_PROCESSES: "1"
+      AIRFLOW__API__WORKERS: "1"
+      AIRFLOW_CONN_DES_INPUT: '{"conn_type":"fs","extra":{"path":"/opt/des/input"}}'
+      DES_SENSOR_TIMEOUT: ${DES_SENSOR_TIMEOUT:-1800}
+      DES_POKE_INTERVAL: ${DES_POKE_INTERVAL:-15}
+      MLFLOW_TRACKING_URI: ${DES_MLFLOW_URI:-sqlite:////opt/airflow/hw15-mlflow.db}
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "1"
+    ports:
+      - "127.0.0.1:${DES_AIRFLOW_PORT:-18085}:8080"
+    volumes:
+      - airflow_home:/opt/airflow
+      - ./airflow/dags:/opt/airflow/dags:ro
+      - ./airflow/pipeline.py:/opt/des/pipeline.py:ro
+      - ./docker_runs/hw15/input:/opt/des/input:ro
+      - ./docker_runs/hw15/runs:/opt/des/runs
+volumes:
+  airflow_home:
