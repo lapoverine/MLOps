@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Quality and Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.1"
+          python-version: "3.12.11"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - run: uv sync --locked
+      - run: uv run --locked ruff format --check .
+      - run: uv run --locked ruff check .
+      - run: uv run --locked ty check
+      - name: Run all tests with the coverage threshold from pytest.ini
+        id: tests
+        run: uv run --locked pytest --cov-report=xml:coverage.xml
+      - name: Upload coverage
+        if: ${{ !cancelled() && steps.tests.outcome != 'skipped' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage
+          path: coverage.xml
+          retention-days: 7
+          if-no-files-found: error
+
+  docker:
+    name: Docker Build
+    needs: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.1"
+          python-version: "3.12.11"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - name: Reuse the compact checkpoint when its inputs match
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: models/champion.pt
+          key: compact-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('uv.lock', 'pyproject.toml', 'params.yaml', 'dvc.yaml', 'data/raw/density.csv.dvc', 'models/champion.pt.dvc', 'scripts/download_dataset.py', 'scripts/prepare_champion.py', 'src/mlops/density_*.py') }}
+      - name: Recover compact-lr3 and export the inference model
+        run: |
+          uv sync --locked --no-dev
+          uv run --locked --no-dev python scripts/prepare_champion.py --local
+          uv run --locked --no-dev python -m mlops.density_onnx --checkpoint models/champion.pt
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Build and load the inference image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          # The generated ONNX file exists only in the working directory.
+          context: .
+          file: Dockerfile.inference
+          tags: mlops-density-api:ci
+          push: false
+          load: true
+          cache-from: type=gha,scope=density-inference
+          cache-to: type=gha,scope=density-inference,mode=max
+      - name: Compare HTTP predictions with local ONNX Runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          container=$(docker run --detach --rm -p 127.0.0.1:18084:8000 mlops-density-api:ci)
+          trap 'docker stop "$container" >/dev/null' EXIT
+          url=http://127.0.0.1:18084
+          curl --fail --silent --show-error --retry 20 --retry-delay 2 \
+            --retry-all-errors --max-time 5 "$url/health"
+          uv run --locked --no-dev python scripts/check_inference.py --url "$url"

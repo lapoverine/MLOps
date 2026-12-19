@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-19",
+  "scope": "local_and_github_actions",
+  "branch": "feature/hw13-ci-cd",
+  "base_commit": "52a1875797382a5febbf20671b14c402192ded97",
+  "github_actions": {
+    "workflow": "CI",
+    "run_number": 1,
+    "url": "https://github.com/lapoverine/MLOps/actions/runs/50455068070",
+    "pull_request": 13,
+    "head_sha": "de2323a4cc70cad8284b4cd68655e96af7775759",
+    "event": "pull_request",
+    "conclusion": "success",
+    "duration_seconds": 155,
+    "jobs": {
+      "Quality and Tests": {"conclusion": "success", "duration_seconds": 60},
+      "Docker Build": {
+        "conclusion": "success",
+        "duration_seconds": 81,
+        "build": {
+          "dockerfile": "Dockerfile.inference",
+          "status": "completed",
+          "duration_seconds": 26,
+          "cached_percent": 0
+        }
+      }
+    },
+    "artifacts": {"coverage": "available", "docker_build_record": "available"}
+  },
+  "environment": {
+    "host": "Windows x64",
+    "python": "3.12.11",
+    "uv": "0.13.1",
+    "docker_engine": "29.9.3",
+    "buildx": "0.38.1",
+    "checkout": "Separate local clones of the base commit for pytest and model recovery. New virtual environments, shared host uv cache, no initial DVC cache or models.",
+    "workflow_source": "working tree"
+  },
+  "checks": {
+    "actionlint": {"version": "1.7.12", "exit_code": 0},
+    "bash_syntax": {"step": "smoke test", "exit_code": 0},
+    "ruff_format": {"files": 40, "status": "passed"},
+    "ruff_check": "passed",
+    "ty_check": "passed",
+    "pytest": {
+      "passed": 52,
+      "failed": 0,
+      "warnings": ["SQLAlchemy noload deprecation in MLflow"],
+      "coverage": {
+        "threshold_percent": 85,
+        "percent": 88.70,
+        "lines_covered": 581,
+        "lines_valid": 655,
+        "xml": "coverage.xml",
+        "xml_bytes": 26170
+      }
+    },
+    "dvc_status": {
+      "scope": "original workspace",
+      "output": "Data and pipelines are up to date."
+    }
+  },
+  "model_recovery": {
+    "source": "scripts/prepare_champion.py --local",
+    "csv_md5": "0a0c0f057138c682448455595052d7aa",
+    "rows": 4023,
+    "baseline_trained": false,
+    "compact_epochs_on_miss": 100,
+    "best_epoch": 76,
+    "checkpoint_sha256": "fe777a7afac202c3a09d80a40d22db825de9dd6f7ee3cd4c0ecdc4eb4f2d9aa2",
+    "second_invocation_reused_checkpoint": true,
+    "onnx_sha256": "1f4f97784f49fae6ad10c61f94957313672779f5d851ad36bee6f2a5f4ae0197",
+    "matches_workspace_onnx": true,
+    "pytorch_onnx_max_abs_error": 1.7881393432617188e-7
+  },
+  "docker": {
+    "dockerfile": "Dockerfile.inference",
+    "platform": "linux/amd64",
+    "cached_build": "passed",
+    "no_cache_build": "passed",
+    "tested_image": "mlops-density-api:hw13-clean-52a1875",
+    "image_id": "sha256:3ddefd289ffebd04efecc739681e1e38929ccfc68f16903a69ec5ecd9ab84611",
+    "pushed": false,
+    "smoke_test": {
+      "initial_failure": "curl exit 52 during startup with --retry-connrefused",
+      "fix": "Bounded --retry-all-errors for GET /health",
+      "transient_empty_replies_on_retry_run": 2,
+      "status": "passed",
+      "api_version": "1.0.0",
+      "http_status": {"GET /health": 200, "GET /features": 200, "POST /predict": 200},
+      "model_sha256_verified": true,
+      "rows": 8,
+      "features_per_row": 13,
+      "max_abs_error": 0.0,
+      "remaining_test_containers": 0
+    }
+  }
+}
