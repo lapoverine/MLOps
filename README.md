@@ -90,6 +90,10 @@ The [HW14 Helm chart](helm/des-api/) runs the same API in an isolated `hw14` nam
 
 The [CI workflow](.github/workflows/ci.yml) runs on pushes and pull requests to `main` and on manual dispatch. It lints the Helm chart, renders stage and production, checks Python formatting, lint, types and coverage, then builds the inference image and compares eight HTTP predictions with local ONNX Runtime. The image stays on the runner. See [HW13](docs/hw13.md) for model recovery and local reproduction.
 
+## Airflow
+
+Start the local [Airflow lab](docs/hw15.md) with `docker compose -f compose.airflow.yaml up -d --build`. Open http://127.0.0.1:18085 and trigger `des_training_pipeline`. The DAG waits for a CSV under `docker_runs/hw15/input/` and trains a fresh compact density MLP in a run-specific directory. See the guide for login, file delivery and verification.
+
 ## Coursework
 
 | HW | Report |
@@ -108,6 +112,7 @@ The [CI workflow](.github/workflows/ci.yml) runs on pushes and pull requests to 
 | 12 | [MLflow on Kubernetes with a ConfigMap and persistent volume](docs/hw12.md) · [Validation](reports/hw12_validation.json) |
 | 13 | [CI tests and Docker inference build](docs/hw13.md) · [Local and CI validation](reports/hw13_validation.json) |
 | 14 | [Helm for DES inference](docs/hw14.md) · [Validation](reports/hw14_validation.json) |
+| 15 | [Apache Airflow and FileSensor](docs/hw15.md) · [Validation](reports/hw15_validation.json) |
 
 ## Results and limitations
 
