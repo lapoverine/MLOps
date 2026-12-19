@@ -1,0 +1,6 @@
+apiVersion: v2
+name: des-api
+description: DES density inference with FastAPI and ONNX Runtime
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

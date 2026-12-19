@@ -25,6 +25,17 @@ jobs:
           python-version: "3.12.11"
           enable-cache: true
           cache-dependency-glob: uv.lock
+      - uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
+        with:
+          version: v4.3.3
+      - name: Lint and render DES API chart
+        run: |
+          chart=helm/des-api
+          helm lint --strict "$chart"
+          for env in stage production; do
+            helm lint --strict "$chart" -f "$chart/values-$env.yaml"
+            helm template density "$chart" -n hw14 -f "$chart/values-$env.yaml" > /dev/null
+          done
       - run: uv sync --locked
       - run: uv run --locked ruff format --check .
       - run: uv run --locked ruff check .

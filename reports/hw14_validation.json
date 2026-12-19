@@ -1,0 +1,310 @@
+{
+  "date": "2026-12-19",
+  "context": "kind-mlops-hw10",
+  "namespace": "hw14",
+  "release": "density",
+  "helm": "4.3.3",
+  "image": "mlops-density-api:hw13-clean-52a1875",
+  "lint_strict": {
+    "default": "passed",
+    "stage": "passed",
+    "production": "passed"
+  },
+  "template_and_server_dry_run": {
+    "stage": "passed",
+    "production": "passed"
+  },
+  "history": [
+    {
+      "revision": 1,
+      "updated": "2026-12-19T09:59:04.150055+03:00",
+      "status": "superseded",
+      "chart": "des-api-0.1.0",
+      "app_version": "1.0.0",
+      "description": "Install complete"
+    },
+    {
+      "revision": 2,
+      "updated": "2026-12-19T10:00:10.0725577+03:00",
+      "status": "superseded",
+      "chart": "des-api-0.1.0",
+      "app_version": "1.0.0",
+      "description": "Upgrade complete"
+    },
+    {
+      "revision": 3,
+      "updated": "2026-12-19T10:01:07.5514732+03:00",
+      "status": "deployed",
+      "chart": "des-api-0.1.0",
+      "app_version": "1.0.0",
+      "rollback_revision": 1,
+      "description": "Rollback to 1"
+    }
+  ],
+  "revisions": [
+    {
+      "revision": 1,
+      "action": "install",
+      "helm_test": "passed",
+      "ready": 1,
+      "configmap": {
+        "APP_ENV": "stage",
+        "ORT_INTER_OP_THREADS": "1",
+        "ORT_INTRA_OP_THREADS": "1",
+        "REQUIRE_API_KEY": "false"
+      },
+      "template_checksum": "d58bb9cff03ef5f93db84d8278a2ec98dd71366d2799f1f00396ad31d0169bd9",
+      "resources": {
+        "limits": {
+          "cpu": "500m",
+          "memory": "256Mi"
+        },
+        "requests": {
+          "cpu": "100m",
+          "memory": "128Mi"
+        }
+      },
+      "pods": [
+        {
+          "name": "density-des-api-7c479f5859-mk7tm",
+          "uid": "78ae3254-66ea-422c-b0c9-47b135190de9",
+          "node": "mlops-hw10-worker2",
+          "config": {
+            "APP_ENV": "stage",
+            "ORT_INTRA_OP_THREADS": "1",
+            "ORT_INTER_OP_THREADS": "1",
+            "REQUIRE_API_KEY": "false"
+          },
+          "key_present": false,
+          "model_path": "/app/models/density.onnx",
+          "sha256": "1f4f97784f49fae6ad10c61f94957313672779f5d851ad36bee6f2a5f4ae0197"
+        }
+      ],
+      "pvc_uid": "5828f695-bfa9-410b-9135-671a2afbf450",
+      "api": {
+        "status": "PASS",
+        "health": {
+          "status": "ok",
+          "version": "1.0.0",
+          "environment": "stage",
+          "pod": "density-des-api-7c479f5859-mk7tm",
+          "model_sha256": "1f4f97784f49fae6ad10c61f94957313672779f5d851ad36bee6f2a5f4ae0197"
+        },
+        "rows": 8,
+        "max_abs_error": 0.0,
+        "http_status": {
+          "GET /health": 200,
+          "GET /features": 200,
+          "POST /predict": 200
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "action": "upgrade",
+      "helm_test": "passed",
+      "ready": 2,
+      "configmap": {
+        "APP_ENV": "production",
+        "MODEL_PATH": "/model-store/density.onnx",
+        "ORT_INTER_OP_THREADS": "1",
+        "ORT_INTRA_OP_THREADS": "2",
+        "REQUIRE_API_KEY": "true"
+      },
+      "template_checksum": "6148c661c2b798a928020a5135990248f00a8e8aa8bb542cc5ba27e34d8d10ce",
+      "resources": {
+        "limits": {
+          "cpu": "1",
+          "memory": "256Mi"
+        },
+        "requests": {
+          "cpu": "200m",
+          "memory": "128Mi"
+        }
+      },
+      "pods": [
+        {
+          "name": "density-des-api-56d74b7b78-ck28f",
+          "uid": "6aac7bbc-1e43-42bf-96c8-277f7108c020",
+          "node": "mlops-hw10-worker3",
+          "config": {
+            "APP_ENV": "production",
+            "ORT_INTRA_OP_THREADS": "2",
+            "ORT_INTER_OP_THREADS": "1",
+            "REQUIRE_API_KEY": "true"
+          },
+          "key_present": true,
+          "model_path": "/model-store/density.onnx",
+          "sha256": "1f4f97784f49fae6ad10c61f94957313672779f5d851ad36bee6f2a5f4ae0197"
+        },
+        {
+          "name": "density-des-api-56d74b7b78-pzbj2",
+          "uid": "eab06aef-dddc-4cc8-841b-e0f5280e0250",
+          "node": "mlops-hw10-worker3",
+          "config": {
+            "APP_ENV": "production",
+            "ORT_INTRA_OP_THREADS": "2",
+            "ORT_INTER_OP_THREADS": "1",
+            "REQUIRE_API_KEY": "true"
+          },
+          "key_present": true,
+          "model_path": "/model-store/density.onnx",
+          "sha256": "1f4f97784f49fae6ad10c61f94957313672779f5d851ad36bee6f2a5f4ae0197"
+        }
+      ],
+      "pvc_uid": "5828f695-bfa9-410b-9135-671a2afbf450",
+      "api": {
+        "status": "PASS",
+        "health": {
+          "status": "ok",
+          "version": "1.0.0",
+          "environment": "production",
+          "pod": "density-des-api-56d74b7b78-ck28f",
+          "model_sha256": "1f4f97784f49fae6ad10c61f94957313672779f5d851ad36bee6f2a5f4ae0197"
+        },
+        "rows": 8,
+        "max_abs_error": 0.0,
+        "http_status": {
+          "GET /health": 200,
+          "GET /features": 200,
+          "POST /predict": 200
+        },
+        "unauthorized": {
+          "missing": 401,
+          "wrong": 401
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "action": "rollback to 1",
+      "helm_test": "passed",
+      "ready": 1,
+      "configmap": {
+        "APP_ENV": "stage",
+        "ORT_INTER_OP_THREADS": "1",
+        "ORT_INTRA_OP_THREADS": "1",
+        "REQUIRE_API_KEY": "false"
+      },
+      "template_checksum": "d58bb9cff03ef5f93db84d8278a2ec98dd71366d2799f1f00396ad31d0169bd9",
+      "resources": {
+        "limits": {
+          "cpu": "500m",
+          "memory": "256Mi"
+        },
+        "requests": {
+          "cpu": "100m",
+          "memory": "128Mi"
+        }
+      },
+      "pods": [
+        {
+          "name": "density-des-api-7c479f5859-4dzwf",
+          "uid": "826aeb91-e49c-454f-8319-f9fcc1543f55",
+          "node": "mlops-hw10-worker2",
+          "config": {
+            "APP_ENV": "stage",
+            "ORT_INTRA_OP_THREADS": "1",
+            "ORT_INTER_OP_THREADS": "1",
+            "REQUIRE_API_KEY": "false"
+          },
+          "key_present": false,
+          "model_path": "/app/models/density.onnx",
+          "sha256": "1f4f97784f49fae6ad10c61f94957313672779f5d851ad36bee6f2a5f4ae0197"
+        }
+      ],
+      "pvc_uid": "5828f695-bfa9-410b-9135-671a2afbf450",
+      "api": {
+        "status": "PASS",
+        "health": {
+          "status": "ok",
+          "version": "1.0.0",
+          "environment": "stage",
+          "pod": "density-des-api-7c479f5859-4dzwf",
+          "model_sha256": "1f4f97784f49fae6ad10c61f94957313672779f5d851ad36bee6f2a5f4ae0197"
+        },
+        "rows": 8,
+        "max_abs_error": 0.0,
+        "http_status": {
+          "GET /health": 200,
+          "GET /features": 200,
+          "POST /predict": 200
+        }
+      }
+    }
+  ],
+  "rollback_manifests_equal": true,
+  "production": {
+    "secret_ref": "density-api-key/api-key",
+    "claim": "density-model",
+    "storage_class": "standard",
+    "phase": "Bound",
+    "mount": "/model-store",
+    "mount_options": "ro,relatime"
+  },
+  "other_resources": {
+    "before_after_equal": true,
+    "unchanged": {
+      "hw11/Deployment/density-api": {
+        "uid": "e218eef8-d0f0-41cb-8045-a756b2c5f8c6",
+        "generation": 1,
+        "ready": 1
+      },
+      "hw12/Deployment/mlflow": {
+        "uid": "39e36ce7-2e9e-4e62-9c55-3484b88ccd8f",
+        "generation": 3,
+        "ready": 1
+      },
+      "kube-system/Deployment/coredns": {
+        "uid": "664fdafa-58d9-4b62-bc2f-f0e5b2b3c3d3",
+        "generation": 1,
+        "ready": 2
+      },
+      "local-path-storage/Deployment/local-path-provisioner": {
+        "uid": "aaae66f4-4065-450d-9e06-86f55a2dcbc0",
+        "generation": 1,
+        "ready": 1
+      },
+      "production/Deployment/density-api": {
+        "uid": "422e1d91-56d1-495c-b035-4d50915a52ba",
+        "generation": 1,
+        "ready": 3
+      },
+      "stage/Deployment/density-api": {
+        "uid": "638c224b-3b12-4cbf-9cde-3ac1dc76c62d",
+        "generation": 5,
+        "ready": 3
+      },
+      "hw11/PersistentVolumeClaim/density-model": {
+        "uid": "25acc563-6d14-4c0f-9de2-62e1449f4e30",
+        "phase": "Bound",
+        "pv": "pvc-25acc563-6d14-4c0f-9de2-62e1449f4e30"
+      },
+      "hw12/PersistentVolumeClaim/mlflow-store": {
+        "uid": "4c08a57e-6db6-41eb-8732-bd1d331eeb30",
+        "phase": "Bound",
+        "pv": "pvc-4c08a57e-6db6-41eb-8732-bd1d331eeb30"
+      }
+    }
+  },
+  "regression": {
+    "ruff_format": "passed",
+    "ruff_check": "passed",
+    "ty": "passed",
+    "pytest": {
+      "passed": 52,
+      "warnings": [
+        "SQLAlchemy noload deprecation in MLflow"
+      ],
+      "coverage_percent": 88.7,
+      "threshold_percent": 85
+    },
+    "dvc_status": "Data and pipelines are up to date.",
+    "actionlint": "1.7.12 passed"
+  },
+  "ci": {
+    "helm_step_local": "passed",
+    "github_actions": "not run for HW14",
+    "deployment": false
+  }
+}

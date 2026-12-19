@@ -1,0 +1,45 @@
+replicaCount: 1
+image:
+  repository: mlops-density-api
+  tag: hw13-clean-52a1875
+  pullPolicy: Never
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8000
+
+config:
+  APP_ENV: local
+  ORT_INTRA_OP_THREADS: "1"
+  ORT_INTER_OP_THREADS: "1"
+
+# Empty names select unauthenticated inference and the image's bundled model.
+auth:
+  existingSecret: ""
+  key: api-key
+model:
+  existingClaim: ""
+  mountPath: /model-store
+  filename: density.onnx
+
+resources:
+  requests: {cpu: 100m, memory: 128Mi}
+  limits: {cpu: 500m, memory: 256Mi}
+
+probes:
+  startup:
+    httpGet: {path: /health, port: http}
+    periodSeconds: 2
+    timeoutSeconds: 2
+    failureThreshold: 30
+  readiness:
+    httpGet: {path: /health, port: http}
+    periodSeconds: 5
+    timeoutSeconds: 2
+    failureThreshold: 3
+  liveness:
+    httpGet: {path: /health, port: http}
+    periodSeconds: 10
+    timeoutSeconds: 2
+    failureThreshold: 3

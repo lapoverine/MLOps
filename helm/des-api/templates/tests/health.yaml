@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: {{ include "des-api.fullname" . }}-test
+  annotations:
+    helm.sh/hook: test
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+spec:
+  restartPolicy: Never
+  automountServiceAccountToken: false
+  containers:
+    - name: health
+      image: {{ include "des-api.image" . | quote }}
+      imagePullPolicy: {{ .Values.image.pullPolicy }}
+      command: ["python", "-c"]
+      args:
+        - |
+          import json, urllib.request
+          with urllib.request.urlopen("http://{{ include "des-api.fullname" . }}:{{ .Values.service.port }}/health", timeout=10) as response:
+              health = json.load(response)
+          print(health)
+          if health["status"] != "ok" or health["environment"] != {{ .Values.config.APP_ENV | toString | toJson }}:
+              raise SystemExit("Unexpected health response")
