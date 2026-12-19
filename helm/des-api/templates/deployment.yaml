@@ -1,0 +1,64 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "des-api.fullname" . }}
+  labels:
+    {{- include "des-api.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      {{- include "des-api.selector" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "des-api.selector" . | nindent 8 }}
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: api
+          image: {{ include "des-api.image" . | quote }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["python", "-m", "uvicorn", "density_api:app"]
+          args: ["--host", "0.0.0.0", "--port", {{ .Values.service.targetPort | quote }}]
+          ports:
+            - name: http
+              containerPort: {{ .Values.service.targetPort }}
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          envFrom:
+            - configMapRef:
+                name: {{ include "des-api.fullname" . }}
+          {{- with .Values.auth.existingSecret }}
+          env:
+            - name: DENSITY_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ . }}
+                  key: {{ required "auth.key is required" $.Values.auth.key }}
+          {{- end }}
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          startupProbe:
+            {{- toYaml .Values.probes.startup | nindent 12 }}
+          readinessProbe:
+            {{- toYaml .Values.probes.readiness | nindent 12 }}
+          livenessProbe:
+            {{- toYaml .Values.probes.liveness | nindent 12 }}
+          {{- with .Values.model.existingClaim }}
+          volumeMounts:
+            - name: model
+              mountPath: {{ $.Values.model.mountPath }}
+              readOnly: true
+      volumes:
+        - name: model
+          persistentVolumeClaim:
+            claimName: {{ . }}
+            readOnly: true
+      {{- end }}

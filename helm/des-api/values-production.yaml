@@ -1,0 +1,11 @@
+replicaCount: 2
+config:
+  APP_ENV: production
+  ORT_INTRA_OP_THREADS: "2"
+auth:
+  existingSecret: density-api-key
+model:
+  existingClaim: density-model
+resources:
+  requests: {cpu: 200m, memory: 128Mi}
+  limits: {cpu: "1", memory: 256Mi}

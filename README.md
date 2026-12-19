@@ -84,9 +84,11 @@ See [HW8](docs/hw08.md) for training mounts and [HW9](docs/hw09.md) for Compose 
 
 Use [HW10](docs/hw10.md) and [HW11](docs/hw11.md) in a separate lab with unused image tags and the expected kind context. Build and load the versions referenced by the manifests there. The historic checksums refer to the original deployments. To check those services, use the same historical artifacts locally. The HTTP checker verifies model identity before comparing predictions. Only send credentials to a trusted local forward.
 
+The [HW14 Helm chart](helm/des-api/) runs the same API in an isolated `hw14` namespace. Follow the [install, upgrade and rollback guide](docs/hw14.md) to compare the bundled model with a read-only PVC and API key authentication.
+
 ## Continuous integration
 
-The [CI workflow](.github/workflows/ci.yml) runs on pushes and pull requests to `main` and on manual dispatch. It checks formatting, lint, types and coverage, then builds the inference image and compares eight HTTP predictions with local ONNX Runtime. The image stays on the runner. See [HW13](docs/hw13.md) for model recovery and local reproduction.
+The [CI workflow](.github/workflows/ci.yml) runs on pushes and pull requests to `main` and on manual dispatch. It lints the Helm chart, renders stage and production, checks Python formatting, lint, types and coverage, then builds the inference image and compares eight HTTP predictions with local ONNX Runtime. The image stays on the runner. See [HW13](docs/hw13.md) for model recovery and local reproduction.
 
 ## Coursework
 
@@ -105,6 +107,7 @@ The [CI workflow](.github/workflows/ci.yml) runs on pushes and pull requests to 
 | 11 | [Configuration, secrets and storage](docs/hw11.md) |
 | 12 | [MLflow on Kubernetes with a ConfigMap and persistent volume](docs/hw12.md) · [Validation](reports/hw12_validation.json) |
 | 13 | [CI tests and Docker inference build](docs/hw13.md) · [Local and CI validation](reports/hw13_validation.json) |
+| 14 | [Helm for DES inference](docs/hw14.md) · [Validation](reports/hw14_validation.json) |
 
 ## Results and limitations
 
