@@ -104,7 +104,7 @@ The [CI workflow](.github/workflows/ci.yml) runs on pushes and pull requests to 
 | 10 | [Kubernetes](docs/hw10.md) |
 | 11 | [Configuration, secrets and storage](docs/hw11.md) |
 | 12 | [MLflow on Kubernetes with a ConfigMap and persistent volume](docs/hw12.md) · [Validation](reports/hw12_validation.json) |
-| 13 | [CI tests and Docker inference build](docs/hw13.md) · [Local validation](reports/hw13_validation.json) |
+| 13 | [CI tests and Docker inference build](docs/hw13.md) · [Local and CI validation](reports/hw13_validation.json) |
 
 ## Results and limitations
 

@@ -1,11 +1,31 @@
 {
   "date": "2026-12-19",
-  "scope": "local",
+  "scope": "local_and_github_actions",
   "branch": "feature/hw13-ci-cd",
   "base_commit": "52a1875797382a5febbf20671b14c402192ded97",
   "github_actions": {
-    "run": "not_run",
-    "unverified": ["hosted Ubuntu runner", "Actions caches", "artifact upload"]
+    "workflow": "CI",
+    "run_number": 1,
+    "url": "https://github.com/lapoverine/MLOps/actions/runs/50455068070",
+    "pull_request": 13,
+    "head_sha": "de2323a4cc70cad8284b4cd68655e96af7775759",
+    "event": "pull_request",
+    "conclusion": "success",
+    "duration_seconds": 155,
+    "jobs": {
+      "Quality and Tests": {"conclusion": "success", "duration_seconds": 60},
+      "Docker Build": {
+        "conclusion": "success",
+        "duration_seconds": 81,
+        "build": {
+          "dockerfile": "Dockerfile.inference",
+          "status": "completed",
+          "duration_seconds": 26,
+          "cached_percent": 0
+        }
+      }
+    },
+    "artifacts": {"coverage": "available", "docker_build_record": "available"}
   },
   "environment": {
     "host": "Windows x64",
